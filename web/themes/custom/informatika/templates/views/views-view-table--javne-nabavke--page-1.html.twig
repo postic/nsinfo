@@ -1,0 +1,49 @@
+
+{#
+/**
+ * @file
+ * HTML tabela javnih nabavki.
+ */
+#}
+
+<div class="javne-nabavke__table-scroll">
+
+  <table{{ attributes.addClass('javne-nabavke__table') }}>
+
+    {% if caption %}
+      <caption>{{ caption }}</caption>
+    {% endif %}
+
+    {% if header %}
+      <thead>
+        <tr>
+          {% for key, column in header %}
+            {% if column.default_classes %}
+              {% set column_classes = column.default_classes %}
+            {% else %}
+              {% set column_classes = [] %}
+            {% endif %}
+
+            <th{{ column.attributes.addClass(column_classes) }}>
+              {{ column.content }}
+            </th>
+          {% endfor %}
+        </tr>
+      </thead>
+    {% endif %}
+
+    <tbody>
+      {% for row in rows %}
+        <tr{{ row.attributes }}>
+          {% for column in row.columns %}
+            <td{{ column.attributes }}>
+              {{ column.content }}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+</div>

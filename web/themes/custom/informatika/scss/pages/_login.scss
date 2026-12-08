@@ -1,0 +1,211 @@
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+
+  background: #f1f5f9;
+  box-sizing: border-box;
+}
+
+.login-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 360px;
+
+  padding: 96px 30px 48px;
+
+  background: #fff;
+  border: 1px solid #e1e8f0;
+  border-radius: 6px;
+
+  box-shadow: 0 8px 30px rgba(16, 39, 77, 0.07);
+
+  box-sizing: border-box;
+
+  /* LOGO */
+
+  &__logo {
+    position: absolute;
+    top: -38px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 210px;
+    max-width: calc(100% - 40px);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  /* STATUS MESSAGES */
+
+  .messages {
+    margin: 0 0 22px;
+    padding: 12px 15px;
+
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    &--status {
+      background: #edf7f0;
+      border: 1px solid #c9e7d1;
+      color: #246b3b;
+    }
+
+    &--error {
+      background: #fff0f0;
+      border: 1px solid #f0caca;
+      color: #a52b2b;
+    }
+
+    &--warning {
+      background: #fff8e8;
+      border: 1px solid #f0dfb4;
+      color: #80621c;
+    }
+  }
+
+  /* LOGIN FORM */
+
+  form {
+    margin: 0;
+  }
+
+  .form-item {
+    margin: 0 0 18px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #10274d;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"] {
+    display: block;
+
+    width: 100%;
+    height: 46px;
+
+    padding: 0 13px;
+
+    background: #fff;
+    border: 1px solid #d5dee9;
+    border-radius: 4px;
+
+    color: #10274d;
+    font-family: inherit;
+    font-size: 14px;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: #8996a8;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #176eb0;
+    }
+  }
+
+  /* SUBMIT BUTTON */
+
+  input[type="submit"],
+  button[type="submit"] {
+    display: block;
+
+    width: 100%;
+    min-height: 46px;
+
+    margin-top: 8px;
+    padding: 0 18px;
+
+    background: #176eb0;
+    border: 1px solid #176eb0;
+    border-radius: 4px;
+
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: #10274d;
+      border-color: #10274d;
+    }
+  }
+
+  /* FORGOT PASSWORD */
+
+  &__forgot-password {
+    margin-top: 24px;
+    padding-top: 18px;
+
+    border-top: 1px solid #e7edf3;
+
+    text-align: center;
+
+    a {
+      color: #176eb0;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover {
+        color: #10274d;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* =========================================
+   LOGIN PAGE – MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .login-page {
+    padding: 60px 18px 30px;
+  }
+
+  .login-card {
+    padding: 90px 22px 35px;
+
+    &__logo {
+      width: 190px;
+      top: -34px;
+    }
+  }
+
+}

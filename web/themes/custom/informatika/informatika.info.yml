@@ -1,0 +1,19 @@
+name: Informatika
+type: theme
+description: 'Custom tema za ЈКП Информатика Нови Сад, zasnovana na statičkom HTML dizajnu.'
+core_version_requirement: ^10 || ^11
+base theme: false
+libraries:
+  - informatika/global
+regions:
+  header: 'Zaglavlje'
+  highlighted: 'Status messages'
+  primary_menu: 'Glavni meni'
+  homepage_content: 'Homepage content'
+  quick_links: 'Brzi linkovi'
+  content: 'Glavni sadržaj'
+  sidebar: 'Desni sidebar'
+  news_documents: 'Vesti'
+  documents_notifications: 'Dokumenti i obaveštenja'
+  footer_top: 'Footer - gornji deo'
+  footer_bottom: 'Footer - donji deo'

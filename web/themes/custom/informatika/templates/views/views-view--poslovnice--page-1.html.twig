@@ -1,0 +1,73 @@
+
+{#
+/**
+ * View: Poslovnice
+ * Display: Page (page-1)
+ */
+#}
+
+<div{{ attributes.addClass('branches-page') }}>
+
+  {# PAGE TITLE #}
+  <header class="page-title-wrapper branches-page__header">
+
+    <h1 class="page-title">
+      {{ title|default('Све пословнице') }}
+    </h1>
+
+    <p class="branches-page__subtitle">
+      Пронађите нашу пословницу и погледајте њену локацију на мапи.
+    </p>
+
+  </header>
+
+  {# EXPOSED FILTERS #}
+  {% if exposed %}
+    <div class="branches-page__filters">
+      {{ exposed }}
+    </div>
+  {% endif %}
+
+  {# HEADER #}
+  {% if header %}
+    <div class="branches-page__view-header">
+      {{ header }}
+    </div>
+  {% endif %}
+
+  {# MAP - ATTACHMENT BEFORE #}
+  {% if attachment_before %}
+    <section class="branches-page__map">
+      {{ attachment_before }}
+    </section>
+  {% endif %}
+
+  {# BRANCHES GRID #}
+  {% if rows %}
+    <section class="branches-page__content">
+      {{ rows }}
+    </section>
+  {% elseif empty %}
+    <div class="branches-page__empty">
+      {{ empty }}
+    </div>
+  {% endif %}
+
+  {# ATTACHMENT AFTER #}
+  {% if attachment_after %}
+    {{ attachment_after }}
+  {% endif %}
+
+  {# FOOTER #}
+  {% if footer %}
+    <div class="branches-page__footer">
+      {{ footer }}
+    </div>
+  {% endif %}
+
+  {# PAGER #}
+  {% if pager %}
+    {{ pager }}
+  {% endif %}
+
+</div>

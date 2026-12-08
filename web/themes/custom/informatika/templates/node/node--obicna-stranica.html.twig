@@ -1,0 +1,60 @@
+
+{#
+/**
+ * @file
+ * Template for individual ordinary content pages.
+ */
+#}
+
+<article{{ attributes.addClass('single-page') }}>
+
+  {# PAGE TITLE #}
+  <header class="single-page__header page-title-wrapper">
+    <h1 class="page-title">
+      {{ label }}
+    </h1>
+  </header>
+
+  {# CONTENT WITH IMAGE AND TEXT #}
+  {% if not node.field_stranica_slika.isEmpty() or node.field_stranica_body.value %}
+    <div class="single-page__content">
+
+      {# IMAGE #}
+      {% if not node.field_stranica_slika.isEmpty() %}
+        {% set image = node.field_stranica_slika.0 %}
+
+        {% if image.entity %}
+          <div class="single-page__image">
+            {{ drupal_image(image.entity.id, 'large', {
+              alt: image.alt,
+              title: image.title
+            }) }}
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {# BODY CONTENT #}
+      {% if node.field_stranica_body.value %}
+        <div class="single-page__body">
+          {{ content.field_stranica_body }}
+        </div>
+      {% endif %}
+
+    </div>
+  {% endif %}
+
+  {# DOCUMENTS #}
+  {% if not node.field_stranica_dokumenti.isEmpty() %}
+    <section class="documents-section">
+      <div class="documents-list-wrapper">
+        {{ content.field_stranica_dokumenti }}
+      </div>
+    </section>
+  {% endif %}
+
+  {# SHARE BUTTONS #}
+  <div class="content-share">
+    {{ drupal_block('addtoany_block') }}
+  </div>
+
+</article>

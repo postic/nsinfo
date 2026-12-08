@@ -1,0 +1,31 @@
+global:
+  css:
+    theme:
+      https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css: { type: external, minified: true }
+      css/style.css: {}
+  js:
+    js/script.js: {}
+    js/gdpr-notice.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+faq:
+  css:
+    theme:
+      css/components/faq.css: {}
+  js:
+    js/faq.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+pojasnjenje-servisa:
+  css:
+    theme:
+      css/pages/pojasnjenje-servisa.css: {}
+  js:
+    js/pojasnjenje-servisa.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

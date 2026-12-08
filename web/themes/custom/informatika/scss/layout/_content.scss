@@ -1,0 +1,88 @@
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ==========================================
+// INNER PAGE LAYOUT
+// ==========================================
+
+.inner-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: calc(100% - 9.6%);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 25px 0 60px;
+  gap: 36px;
+
+  &--with-sidebar {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+.content-grid {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  [data-drupal-messages-fallback] {
+    margin-bottom: 20px;
+  }
+
+  #block-informatika-content {
+    width: 100%;
+  }
+
+  .feed-icon {
+    display: inline-block;
+    margin-top: 20px;
+  }
+}
+
+// ==========================================
+// TABLET
+// ==========================================
+
+@include tablet {
+  .inner-page-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 0 45px;
+  }
+}
+
+// ==========================================
+// MOBILE
+// ==========================================
+
+@include mobile {
+  .inner-page-layout {
+    width: calc(100% - 32px);
+    padding: 16px 0 40px;
+  }
+}
+
+/* ==========================================
+   RAZMAK IZMEĐU SEKCIJA
+========================================== */
+
+.homepage-section {
+  margin-bottom: $section-spacing;
+}
+
+@media (max-width: 900px) {
+  .homepage-section {
+    margin-bottom: $section-spacing-tablet;
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage-section {
+    margin-bottom: $section-spacing-mobile;
+  }
+}

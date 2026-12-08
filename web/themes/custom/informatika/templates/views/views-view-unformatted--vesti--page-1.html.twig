@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Poseban prikaz vesti za stranicu /vesti.
+ */
+#}
+
+<div{{ attributes.addClass('news-page__grid') }}>
+
+  <header class="page-title-wrapper">
+    <h1 class="page-title">{{ view.getTitle() }}</h1>
+  </header>
+
+  {% for row in rows %}
+
+    {% if loop.first %}
+
+      <article class="news-page__item news-page__item--featured">
+        {{ row.content }}
+      </article>
+
+    {% else %}
+
+      <article class="news-page__item news-page__item--card">
+        {{ row.content }}
+      </article>
+
+    {% endif %}
+
+  {% endfor %}
+
+</div>

@@ -1,0 +1,27 @@
+
+{#
+/**
+ * @file
+ * Theme override for the Delatnosti View block.
+ */
+#}
+
+<section class="delatnosti-section">
+
+  {% if title %}
+    <h2 class="delatnosti-section__title">
+      {{ title }}
+    </h2>
+  {% endif %}
+
+  <div{{ attributes.addClass('delatnosti-grid') }}>
+
+    {% for row in rows %}
+      <div class="delatnosti-grid__item">
+        {{ row.content }}
+      </div>
+    {% endfor %}
+
+  </div>
+
+</section>

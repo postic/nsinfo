@@ -1,0 +1,99 @@
+
+{#
+/**
+ * @file
+ * Template for individual branch pages.
+ */
+#}
+
+<article class="single-branch">
+
+  {# TITLE - ADDRESS #}
+  {% if node.field_poslovnica_adresa.value %}
+    <header class="single-branch__header page-title-wrapper">
+      <h1 class="page-title">
+        {{ node.field_poslovnica_adresa.value }}
+      </h1>
+    </header>
+  {% endif %}
+
+  {# DESCRIPTION - OPTIONAL INTRODUCTION #}
+  {% if node.field_poslovnica_opis.value %}
+    <div class="single-branch__description">
+      {{ content.field_poslovnica_opis }}
+    </div>
+  {% endif %}
+
+  <div class="single-branch__layout">
+
+    {# IMAGE #}
+    {% if node.field_poslovnica_slika.entity %}
+      <div class="single-branch__image">
+        {{ content.field_poslovnica_slika }}
+      </div>
+    {% endif %}
+
+    <div class="single-branch__content">
+
+      {# CONTACT INFORMATION #}
+      <div class="single-branch__information">
+
+        {# ADDRESS #}
+        {% if node.field_poslovnica_adresa.value %}
+          <div class="single-branch__item">
+            <i class="branch-icon branch-icon--address" aria-hidden="true"></i>
+            <div>
+              <strong>Адреса</strong>
+              {{ content.field_poslovnica_adresa }}
+            </div>
+          </div>
+        {% endif %}
+
+        {# PHONE #}
+        {% if node.field_poslovnica_telefon.value %}
+          <div class="single-branch__item">
+            <i class="branch-icon branch-icon--phone" aria-hidden="true"></i>
+            <div>
+              <strong>Телефон</strong>
+              {{ content.field_poslovnica_telefon }}
+            </div>
+          </div>
+        {% endif %}
+
+        {# WORKING HOURS #}
+        {% if node.field_poslovnica_radno_vreme|length > 0 %}
+          <div class="single-branch__item">
+            <i class="branch-icon branch-icon--hours" aria-hidden="true"></i>
+            <div>
+              <strong>Радно време</strong>
+              {{ content.field_poslovnica_radno_vreme }}
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {# FOOTER #}
+  <div class="single-branch__footer">
+
+    {# SHARE - ADDTOANY #}
+    {% if content.addtoany %}
+    <div class="content-share">
+      {{ content.addtoany }}
+    </div>
+    {% endif %}
+
+    {# BACK LINK #}
+    <div class="single-branch__back">
+      <a href="/poslovnice">
+        Све пословнице
+      </a>
+    </div>
+
+  </div>
+
+</article>

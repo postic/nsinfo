@@ -1,0 +1,22 @@
+
+{#
+/**
+ * @file
+ * Poseban prikaz FAQ sadržaja za stranicu /faq.
+ */
+#}
+
+{{ attach_library('informatika/faq') }}
+
+<div{{ attributes.addClass('faq-page') }}>
+
+  <header class="page-title-wrapper">
+    <h1 class="page-title">{{ view.getTitle() }}</h1>
+  </header>
+
+  {# FAQ CONTENT #}
+  <div class="faq-page__content">
+    {{ rows }}
+  </div>
+
+</div>

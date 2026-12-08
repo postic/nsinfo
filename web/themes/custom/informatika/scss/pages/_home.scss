@@ -1,0 +1,99 @@
+
+/* =========================================
+   HOMEPAGE
+========================================= */
+
+.homepage {
+  width: 100%;
+}
+
+/* =========================================
+   GLAVNI SADRŽAJ POČETNE STRANE
+========================================= */
+
+.homepage-content {
+  width: 100%;
+}
+
+/* =========================================
+   HERO SLIDER
+========================================= */
+
+.homepage-content > div > #block-informatika-views-block-hero-slides-block-1-2 {
+  margin-bottom: 48px;
+}
+
+/* =========================================
+   KONTAKT CENTAR
+========================================= */
+
+.homepage-content > div > #block-informatika-kontaktcentar-2 {
+  margin-bottom: 48px;
+}
+
+/* =========================================
+   DELATNOSTI
+========================================= */
+
+.homepage-content > div > #block-informatika-views-block-delatnosti-block-1 {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   VESTI I DOKUMENTI
+========================================= */
+
+.homepage > .news-documents-section {
+  margin-top: 64px;
+  margin-bottom: 64px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.homepage + .site-footer {
+  margin-top: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .homepage-content > div > #block-informatika-views-block-hero-slides-block-1-2 {
+    margin-bottom: 36px;
+  }
+
+  .homepage-content > div > #block-informatika-kontaktcentar-2 {
+    margin-bottom: 36px;
+  }
+
+  .homepage > .news-documents-section {
+    margin-top: 48px;
+    margin-bottom: 48px;
+  }
+
+}
+
+/* =========================================
+   MOBILNI
+========================================= */
+
+@media (max-width: 600px) {
+
+  .homepage-content > div > #block-informatika-views-block-hero-slides-block-1-2 {
+    margin-bottom: 28px;
+  }
+
+  .homepage-content > div > #block-informatika-kontaktcentar-2 {
+    margin-bottom: 28px;
+  }
+
+  .homepage > .news-documents-section {
+    margin-top: 36px;
+    margin-bottom: 36px;
+  }
+
+}

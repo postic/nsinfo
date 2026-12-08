@@ -1,0 +1,46 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.site-header {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(4.8%, calc((100% - 1440px) / 2));
+  gap: 28px;
+  background: #fff;
+  position: relative;
+  z-index: 5;
+
+  @include tablet {
+    padding: 0 24px;
+  }
+
+  @include mobile {
+    height: 78px;
+    padding: 0 20px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: $navy;
+  text-decoration: none;
+
+  img {
+    display: block;
+    width: 210px;
+    height: 55px;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  @include mobile {
+    img {
+      width: 185px;
+      height: auto;
+    }
+  }
+}

@@ -1,0 +1,60 @@
+
+{#
+/**
+ * @file
+ * Teaser prikaz dokumenta i obaveštenja.
+ */
+#}
+
+{% set document_file = node.field_dokument_fajl.entity %}
+{% set extension = document_file ? document_file.getFilename()|split('.')|last|lower : '' %}
+
+<article{{ attributes.addClass('document-item') }}>
+
+  {# DOCUMENT ICON #}
+  <div class="document-item-type">
+
+    {% if extension == 'pdf' %}
+      <span class="document-icon document-icon--pdf" aria-hidden="true"></span>
+
+    {% elseif extension in ['doc', 'docx'] %}
+      <span class="document-icon document-icon--word" aria-hidden="true"></span>
+
+    {% elseif extension in ['xls', 'xlsx'] %}
+      <span class="document-icon document-icon--excel" aria-hidden="true"></span>
+
+    {% else %}
+      <span class="document-icon document-icon--generic" aria-hidden="true"></span>
+    {% endif %}
+
+  </div>
+
+  {# DOCUMENT SIZE #}
+  <div class="document-item-size">
+    {% if document_file %}
+      {{ (document_file.getSize() / 1024)|round }} KB
+    {% else %}
+      —
+    {% endif %}
+  </div>
+
+  {# DOCUMENT TITLE #}
+  <h3 class="document-item-title">
+    <a href="{{ url }}" rel="bookmark">
+      {{ node.label }}
+    </a>
+  </h3>
+
+  {# DOWNLOAD #}
+  {% if document_file %}
+    <div class="document-item-download">
+      <a href="{{ file_url(document_file.getFileUri()) }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Preuzmi dokument: {{ node.label }}">
+        Preuzmi
+      </a>
+    </div>
+  {% endif %}
+
+</article>

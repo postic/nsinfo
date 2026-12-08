@@ -1,0 +1,202 @@
+
+/* =========================================
+   SINGLE JAVNA NABAVKA
+========================================= */
+
+.single-javna-nabavka {
+
+  /* HEADER */
+
+  &__header {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+
+  /* KATEGORIJA */
+
+  &__category {
+    margin-bottom: 12px;
+
+    a {
+      display: inline-block;
+      color: #176eb0;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+
+      &:hover {
+        color: #1685d1;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+
+  /* ROK ZA DOSTAVLJANJE PONUDA */
+
+  &__deadline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border: 1px solid #dce5ef;
+    border-left: 4px solid #1685d1;
+    border-radius: 5px;
+    background: #f5f8fc;
+    color: #34465e;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &__deadline-label {
+    color: #17345f;
+    font-weight: 600;
+  }
+
+  &__deadline-value {
+    color: #1555a5;
+    font-weight: 700;
+
+    .field,
+    .field__item {
+      display: inline;
+    }
+  }
+
+
+  /* RAZDELNA LINIJA */
+
+  &__divider {
+    width: 100%;
+    height: 1px;
+    margin: 24px 0;
+    background: #e0e7f0;
+  }
+
+
+  /* DOKUMENTACIJA */
+
+  &__documents {
+    margin-top: 28px;
+
+    .documents-list-wrapper {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .document-list__item {
+      margin-bottom: 12px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__section-title {
+    margin: 0 0 16px;
+    color: #17345f;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+
+  /* FOOTER */
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+
+  /* POVRATAK NA LISTU */
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 19px;
+
+    border: 1.5px solid #1555a5;
+    border-radius: 20px;
+
+    color: #123d79;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+
+    &::before {
+      content: '\f060';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    span {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    &:hover {
+      background: #1555a5;
+      color: #fff;
+
+      &::before {
+        transform: translateX(-3px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #2866b4;
+      outline-offset: 4px;
+    }
+  }
+
+
+  /* RESPONSIVE */
+
+  @media (max-width: 767px) {
+
+    &__header {
+      margin-bottom: 20px;
+    }
+
+    &__category {
+      margin-bottom: 10px;
+    }
+
+    &__deadline {
+      gap: 4px;
+      margin-top: 16px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    &__divider {
+      margin: 20px 0;
+    }
+
+    &__documents {
+      margin-top: 24px;
+    }
+
+    &__section-title {
+      font-size: 17px;
+    }
+
+    &__footer {
+      margin-top: 24px;
+      gap: 20px;
+    }
+  }
+}

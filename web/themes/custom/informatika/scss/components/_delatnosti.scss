@@ -1,0 +1,203 @@
+
+/* =========================================
+   DELATNOSTI – SECTION
+========================================= */
+.delatnosti-section {
+  width: auto;
+  max-width: 1440px;
+  margin: 55px auto 70px;
+  padding-left: max(4.8%, calc((100% - 1440px) / 2));
+  padding-right: max(4.8%, calc((100% - 1440px) / 2));
+
+  &__title {
+    margin: 0 0 42px;
+    color: #263746;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+}
+/* =========================================
+   DELATNOSTI – GRID
+========================================= */
+
+.delatnosti-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 38px;
+
+  align-items: stretch;
+}
+
+.delatnosti-grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+/* =========================================
+   DELATNOST – CARD
+========================================= */
+
+.delatnost-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  text-align: center;
+
+  /* Image */
+
+  &__image {
+    flex-shrink: 0;
+
+    width: 185px;
+    height: 185px;
+
+    margin: 0 auto 24px;
+
+    overflow: hidden;
+
+    border: 3px solid #edf1f5;
+    border-radius: 50%;
+
+    background: #edf3f7;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform 0.35s ease;
+    }
+  }
+
+  /* Content */
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    width: 100%;
+  }
+
+  /* Title */
+
+  &__title {
+    margin: 0 0 13px;
+
+    color: #263746;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    white-space: nowrap;
+  }
+
+  /* Description */
+
+  &__description {
+    flex: 1;
+
+    margin-bottom: 22px;
+
+    color: #65717c;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* Button */
+
+  &__link {
+    align-self: center;
+
+    margin-top: auto;
+
+    text-decoration: none;
+  }
+
+  /* Hover image */
+
+  &:hover {
+    .delatnost-card__image img {
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .delatnosti-section {
+    margin: 45px auto 55px;
+  }
+
+  .delatnosti-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 30px;
+  }
+
+  .delatnost-card {
+
+    &__title {
+      white-space: normal;
+      font-size: 19px;
+    }
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .delatnosti-section {
+    margin: 35px auto 45px;
+    padding: 0 20px;
+
+    &__title {
+      margin-bottom: 30px;
+      font-size: 25px;
+    }
+  }
+
+  .delatnosti-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .delatnost-card {
+
+    &__image {
+      width: 165px;
+      height: 165px;
+
+      margin-bottom: 20px;
+    }
+
+    &__title {
+      font-size: 19px;
+    }
+
+    &__description {
+      font-size: 14px;
+    }
+  }
+}

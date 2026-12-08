@@ -1,0 +1,7 @@
+name: Informatika Document Formatter
+type: module
+description: 'Custom formatter for displaying downloadable documents.'
+package: Informatika
+core_version_requirement: ^11
+dependencies:
+  - drupal:file

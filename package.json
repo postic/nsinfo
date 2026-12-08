@@ -1,0 +1,14 @@
+{
+  "name": "informatika-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drupal custom theme - Informatika",
+  "scripts": {
+    "sass": "sass scss/main.scss css/style.css",
+    "watch": "sass --watch scss/main.scss:css/style.css",
+    "build": "sass --style=compressed --no-source-map scss/main.scss css/style.css"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

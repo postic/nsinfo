@@ -1,0 +1,54 @@
+
+{#
+/**
+ * @file
+ * Document item template.
+ */
+#}
+
+<div class="document-list__item">
+
+  <div class="document-list__icon document-list__icon--{{ icon }}">
+    <i class="fa-solid fa-{{ icon }}" aria-hidden="true"></i>
+  </div>
+
+  <div class="document-list__content">
+
+    <a
+      href="{{ url }}"
+      class="document-list__title"
+      target="_blank"
+      rel="noopener noreferrer"
+      download
+    >
+      {{ filename }}
+    </a>
+
+    <div class="document-list__meta">
+
+      {% if show_format and format %}
+        <span>{{ format }} документ</span>
+      {% endif %}
+
+      {% if show_format and show_size %}
+        <span class="document-list__separator">·</span>
+      {% endif %}
+
+      {% if show_size and size %}
+        <span>{{ size }}</span>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  <a
+    href="{{ url }}"
+    class="document-list__download"
+    download
+    aria-label="{{ 'Преузми документ: @filename'|t({'@filename': filename}) }}"
+  >
+    <i class="fa-solid fa-download" aria-hidden="true"></i>
+  </a>
+
+</div>

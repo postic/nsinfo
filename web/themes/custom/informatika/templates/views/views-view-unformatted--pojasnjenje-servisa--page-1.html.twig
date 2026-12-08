@@ -1,0 +1,56 @@
+
+{#
+/**
+ * @file
+ * Unformatted list template for service explanations.
+ */
+#}
+
+{{ attach_library('informatika/pojasnjenje-servisa') }}
+
+<div class="service-explanations">
+
+  {# PAGE TITLE #}
+  <header class="page-title-wrapper">
+    <h1 class="page-title">
+      {{ title|default('Појашњење сервиса') }}
+    </h1>
+  </header>
+
+  {# SEARCH #}
+  <div class="service-explanations__search">
+
+    <input
+      type="search"
+      class="service-explanations__search-input"
+      placeholder="Претражите услугу или појам..."
+      aria-label="Претражите услуге"
+    >
+
+    <button
+      type="button"
+      class="service-explanations__search-button"
+      aria-label="Претражи"
+    >
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </button>
+
+  </div>
+
+  {# SERVICE ITEMS #}
+  <div class="service-explanations__list">
+
+    {% for row in rows %}
+      <div{{ row.attributes.addClass('service-explanations__row') }}>
+        {{ row.content }}
+      </div>
+    {% endfor %}
+
+  </div>
+
+  {# EMPTY SEARCH RESULT #}
+  <div class="service-explanations__empty" hidden>
+    Нема резултата претраге.
+  </div>
+
+</div>

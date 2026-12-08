@@ -1,0 +1,347 @@
+
+{#
+/**
+ * @file
+ * Page template for Informatika theme.
+ */
+#}
+
+{# =========================================
+   HEADER
+========================================= #}
+
+<header id="top" class="site-header">
+
+  <a class="brand"
+     href="{{ path('<front>') }}"
+     aria-label="{{ 'ЈКП Информатика — почетна'|t }}">
+
+    <img
+      src="{{ base_path ~ directory ~ '/images/logo-informatika.png' }}"
+      alt="ЈКП Информатика Нови Сад"
+      width="210"
+      height="55"
+    >
+
+  </a>
+
+  <button
+    class="menu-toggle"
+    aria-label="{{ 'Отвори мени'|t }}"
+    aria-expanded="false"
+    type="button">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </button>
+
+  <nav class="main-nav" aria-label="{{ 'Главна навигација'|t }}">
+    {{ page.primary_menu }}
+  </nav>
+
+</header>
+
+
+{# =========================================
+   BREADCRUMB
+========================================= #}
+
+{% if not is_front and breadcrumb %}
+  <div class="page-breadcrumb">
+    {{ breadcrumb }}
+  </div>
+{% endif %}
+
+
+{# =========================================
+   MAIN CONTENT
+========================================= #}
+
+<main class="{% if is_front %}homepage{% else %}inner-page{% endif %}">
+
+  {# Drupal status messages #}
+  {{ page.highlighted }}
+
+  {% if is_front %}
+
+    <div class="homepage-content">
+      {{ page.homepage_content }}
+    </div>
+
+    {% if page.news_documents or page.documents_notifications %}
+
+      <section class="news-documents-section">
+
+        <div class="news-documents-layout">
+
+          <div class="news-column">
+            {{ page.news_documents }}
+          </div>
+
+          <aside class="documents-column">
+            {{ page.documents_notifications }}
+          </aside>
+
+        </div>
+
+      </section>
+
+    {% endif %}
+
+  {% else %}
+
+    <div class="inner-page-layout{% if page.sidebar %} inner-page-layout--with-sidebar{% endif %}">
+
+      <div class="content-grid">
+        {{ page.content }}
+      </div>
+
+      {% if page.sidebar %}
+
+        <aside class="site-sidebar">
+          {{ page.sidebar }}
+        </aside>
+
+      {% endif %}
+
+    </div>
+
+  {% endif %}
+
+</main>
+
+
+{# =========================================
+   FOOTER
+========================================= #}
+
+<footer class="site-footer">
+
+  <div class="footer-main">
+
+    <div class="footer-container">
+
+      {# BRAND #}
+
+      <div class="footer-column footer-column--brand">
+
+        <a
+          class="footer-brand"
+          href="{{ path('<front>') }}"
+          aria-label="{{ 'ЈКП Информатика — почетна'|t }}"
+        >
+
+          <img
+            src="{{ base_path ~ directory ~ '/images/logo-informatika.png' }}"
+            alt="ЈКП Информатика Нови Сад"
+            width="210"
+            height="55"
+            loading="lazy"
+          >
+
+        </a>
+
+      </div>
+
+
+      {# ADDRESS #}
+
+      <div class="footer-column footer-column--address">
+
+        <h2 class="footer-title">
+          Контакт и адреса
+        </h2>
+
+        <div class="footer-info">
+
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+
+          <address>
+            Булевар цара Лазара 3<br>
+            21102 Нови Сад<br>
+            Србија
+          </address>
+
+        </div>
+
+      </div>
+
+
+      {# CONTACT CENTER #}
+
+      <div class="footer-column footer-column--contact">
+
+        <h2 class="footer-title">
+          Контакт центар
+        </h2>
+
+        <div class="footer-contact-list">
+
+          <div class="footer-info">
+
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+
+            <a href="tel:0800222021">
+              0800 222 021
+            </a>
+
+          </div>
+
+          <div class="footer-info">
+
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+
+            <a href="tel:+381214895015">
+              021/4895-015
+            </a>
+
+          </div>
+
+          <div class="footer-info">
+
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+
+            <a href="mailto:office@nsinfo.co.rs">
+              office@nsinfo.co.rs
+            </a>
+
+          </div>
+
+          <div class="footer-info">
+
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+
+            <a href="mailto:moji.racuni@nsinfo.co.rs">
+              moji.racuni@nsinfo.co.rs
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {# IMPORTANT LINKS #}
+
+      <div class="footer-column footer-column--links">
+
+        <h2 class="footer-title">
+          Важни линкови
+        </h2>
+
+        <nav aria-label="{{ 'Важни линкови'|t }}">
+
+          <ul class="footer-links">
+
+            <li>
+              <a href="/poslovnice">
+                Пословнице
+              </a>
+            </li>
+
+            <li>
+              <a href="/servisi">
+                Сервиси
+              </a>
+            </li>
+
+            <li>
+              <a href="/faq">
+                Q&A
+              </a>
+            </li>
+
+            <li>
+              <a href="/vesti">
+                Вести
+              </a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  {# FOOTER BOTTOM #}
+
+  <div class="footer-bottom">
+
+    <div class="footer-container footer-bottom__inner">
+
+      <p class="footer-copyright">
+        © {{ "now"|date("Y") }}
+        ЈКП „Информатика“ Нови Сад.
+        Сва права задржана.
+      </p>
+
+      <nav
+        class="footer-legal"
+        aria-label="{{ 'Помоћна навигација'|t }}"
+      >
+
+        <a href="/zastita-podataka-o-licnosti">
+          Заштита података о личности
+        </a>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+{# =========================================
+   GDPR NOTICE
+========================================= #}
+
+<div id="gdpr-notice" class="gdpr-notice" hidden>
+
+  <div class="gdpr-notice__inner">
+
+    <div class="gdpr-notice__content">
+
+      <strong>Заштита података о личности</strong>
+
+      <p>
+        Обавештавамо вас о обради и заштити података о личности.
+        Више информација можете пронаћи у нашем обавештењу.
+      </p>
+
+      <a href="/zastita-podataka-o-licnosti">
+        Прочитајте обавештење
+      </a>
+
+    </div>
+
+    <button
+      type="button"
+      id="gdpr-accept"
+      class="gdpr-notice__close"
+    >
+
+      Разумем
+      <span aria-hidden="true">&times;</span>
+
+    </button>
+
+  </div>
+
+</div>
+
+
+{# =========================================
+   IMPORTANT POPUP
+========================================= #}
+
+{% include '@informatika/components/important-popup.html.twig' %}

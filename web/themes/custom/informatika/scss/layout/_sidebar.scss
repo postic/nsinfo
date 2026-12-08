@@ -1,0 +1,185 @@
+
+@use '../abstracts/variables' as *;
+
+// ==========================================
+// SIDEBAR
+// ==========================================
+
+.site-sidebar {
+  width: 100%;
+  min-width: 0;
+
+  > div > * {
+    margin-bottom: 25px;
+  }
+
+  > div > *:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ==========================================
+// SIDEBAR BANNER
+// ==========================================
+
+.site-sidebar .sidebar-banner {
+  display: block;
+  width: 260px;
+  height: auto;
+  max-width: none;
+}
+
+// ==========================================
+// SIDEBAR SEARCH FORM
+// ==========================================
+
+#block-informatika-searchform {
+  width: 100%;
+
+  .search-block-form {
+    position: relative;
+    width: 100%;
+    margin: 0;
+  }
+
+  .form-item-keys {
+    width: 100%;
+    margin: 0;
+  }
+
+  // Search input
+
+  .form-search {
+    display: block;
+    width: 100%;
+    height: 58px;
+    box-sizing: border-box;
+
+    padding: 0 20px 0 62px;
+
+    border: 1px solid #e2eaf5;
+    border-radius: 50px;
+
+    background: linear-gradient(
+      135deg,
+      #f0f4fb 0%,
+      #e9eef8 100%
+    );
+
+    color: #142f59;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+
+    outline: none;
+    box-shadow: none;
+
+    transition: all 0.25s ease;
+
+    &::placeholder {
+      color: #354d73;
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: #8eacd5;
+      box-shadow: 0 0 0 3px rgba(30, 86, 150, 0.08);
+    }
+  }
+
+  // Search button wrapper
+
+  .form-actions {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    padding: 0;
+
+    &::before {
+      content: "\f002";
+      position: absolute;
+
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 23px;
+
+      color: #123f80;
+      pointer-events: none;
+    }
+  }
+
+  // Functional submit button
+
+  .form-submit {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+    width: 58px;
+    height: 58px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 0;
+    color: transparent;
+
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(30, 86, 150, 0.07);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #123f80;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// ==========================================
+// SIDEBAR CAMPAIGN BANNER
+// ==========================================
+
+.sidebar-campaign {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover &__image {
+    transform: scale(1.02);
+  }
+}
+
+// ==========================================
+// TABLET / MOBILE
+// ==========================================
+
+@media (max-width: 900px) {
+  .site-sidebar {
+    padding-top: 30px;
+    border-top: 1px solid #e5eaf0;
+  }
+}

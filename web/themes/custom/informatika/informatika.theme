@@ -1,0 +1,184 @@
+
+<?php
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function informatika_form_search_block_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+
+  // Search placeholder.
+  $form['keys']['#attributes']['placeholder'] = t('Search news...');
+
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function informatika_preprocess_page(array &$variables) {
+
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+
+  // Proveravamo da li je u pitanju 404 stranica.
+  $variables['is_404'] = ($route_name === 'system.404');
+
+  // Ne prikazujemo breadcrumb na početnoj stranici.
+  if ($route_name === '<front>') {
+    unset($variables['breadcrumb']);
+    return;
+  }
+
+  // Generišemo breadcrumb preko Drupal API-ja.
+  $breadcrumb = \Drupal::service('breadcrumb')->build($route_match);
+  $links = $breadcrumb->getLinks();
+
+  // Dohvatamo trenutni node.
+  $node = $route_match->getParameter('node');
+
+  // Obrada pojedinačnih vesti, poslovnica i javnih nabavki.
+  if ($node instanceof \Drupal\node\NodeInterface) {
+
+    $bundle = $node->bundle();
+
+    // Podešavanja za tipove sadržaja.
+    $breadcrumb_sections = [
+      'vest' => [
+        'title' => t('Vesti'),
+        'path' => '/vesti',
+      ],
+      'poslovnica' => [
+        'title' => t('Poslovnice'),
+        'path' => '/poslovnice',
+      ],
+      'javna_nabavka' => [
+        'title' => t('Javne nabavke'),
+        'path' => '/javne-nabavke',
+      ],
+    ];
+
+    if (isset($breadcrumb_sections[$bundle])) {
+
+      $section = $breadcrumb_sections[$bundle];
+      $section_title = (string) $section['title'];
+
+      $has_section_link = FALSE;
+
+      // Proveravamo da li breadcrumb već sadrži sekciju.
+      foreach ($links as $index => $link) {
+
+        if (mb_strtolower((string) $link->getText()) === mb_strtolower($section_title)) {
+
+          $links[$index] = new \Drupal\Core\Link(
+            $section['title'],
+            $link->getUrl(),
+            [
+              'attributes' => [
+                'title' => $section['title'],
+              ],
+            ]
+          );
+
+          $has_section_link = TRUE;
+          break;
+        }
+      }
+
+      // Dodajemo sekciju ako već ne postoji.
+      if (!$has_section_link) {
+
+        $section_link = new \Drupal\Core\Link(
+          $section['title'],
+          \Drupal\Core\Url::fromUserInput($section['path']),
+          [
+            'attributes' => [
+              'title' => $section['title'],
+            ],
+          ]
+        );
+
+        array_splice(
+          $links,
+          max(1, count($links) - 1),
+          0,
+          [$section_link]
+        );
+      }
+
+      // Određujemo naziv trenutne stranice.
+      if (
+        $bundle === 'poslovnica' &&
+        $node->hasField('field_poslovnica_adresa') &&
+        !$node->get('field_poslovnica_adresa')->isEmpty()
+      ) {
+        $current_title = $node->get('field_poslovnica_adresa')->value;
+      }
+      else {
+        $current_title = $node->label();
+      }
+
+      // Uklanjamo postojeći naslov trenutnog sadržaja.
+      if (!empty($links)) {
+        $last_link = end($links);
+
+        if (
+          (string) $last_link->getText() === $current_title ||
+          (string) $last_link->getText() === $node->label()
+        ) {
+          array_pop($links);
+        }
+      }
+
+      // Čuvamo naslov i URL trenutne stranice.
+      $variables['breadcrumb_current_title'] = $current_title;
+      $variables['breadcrumb_current_url'] = $node->toUrl();
+    }
+  }
+
+  // Prosleđujemo breadcrumb u Twig.
+  $variables['breadcrumb'] = [
+    '#theme' => 'breadcrumb',
+    '#links' => $links,
+    '#cache' => [
+      'contexts' => $breadcrumb->getCacheContexts(),
+      'tags' => $breadcrumb->getCacheTags(),
+      'max-age' => $breadcrumb->getCacheMaxAge(),
+    ],
+  ];
+
+  // Dodajemo trenutnu stranicu kao poslednju stavku breadcrumb-a.
+  if (!empty($variables['breadcrumb_current_title'])) {
+
+    $variables['breadcrumb']['#links'][] = new \Drupal\Core\Link(
+      $variables['breadcrumb_current_title'],
+      $variables['breadcrumb_current_url']
+    );
+
+  }
+
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function informatika_form_user_login_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+
+  $form['name']['#attributes']['placeholder'] = t('Корисничко име');
+  $form['name']['#title_display'] = 'invisible';
+
+  $form['pass']['#attributes']['placeholder'] = t('Лозинка');
+  $form['pass']['#title_display'] = 'invisible';
+
+}
+
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_pass.
+ */
+function informatika_form_user_pass_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+
+  if (isset($form['name'])) {
+    $form['name']['#title_display'] = 'invisible';
+    $form['name']['#attributes']['placeholder'] = t('Korisničko ime ili email adresa');
+  }
+
+}

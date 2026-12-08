@@ -1,0 +1,41 @@
+
+{#
+/**
+ * @file
+ * Hero slide node template.
+ */
+#}
+
+<article{{ attributes.addClass('hero-slide') }}>
+
+  <div class="hero-copy">
+
+    {% if label %}
+      <h1 class="hero-title">
+        <a href="{{ url }}">{{ label }}</a>
+      </h1>
+    {% endif %}
+
+    {% if node.field_hero_subtitle.value %}
+      <p class="hero-subtitle">
+        {{ node.field_hero_subtitle.value }}
+      </p>
+    {% endif %}
+
+    {% if node.field_hero_button_text.value and node.field_hero_button_link.0 %}
+      <div class="hero-actions">
+        <a href="{{ node.field_hero_button_link.0.url }}">
+          {{ node.field_hero_button_text.value }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+
+  {% if node.field_hero_image.entity %}
+    <div class="hero-photo">
+      {{ content.field_hero_image }}
+    </div>
+  {% endif %}
+
+</article>

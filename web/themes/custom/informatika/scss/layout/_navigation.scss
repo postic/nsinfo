@@ -1,0 +1,439 @@
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+/* =========================================
+   MAIN NAVIGATION
+========================================= */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+
+  > div {
+    width: 100%;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    color: $navy;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible,
+    &.is-active {
+      color: $blue;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $blue;
+      outline-offset: -3px;
+    }
+  }
+
+  /* =========================================
+     DROPDOWN ARROW
+  ========================================= */
+
+  li:has(> ul) > a {
+    position: relative;
+    padding-right: 26px;
+
+    &::before {
+      content: none !important;
+      display: none !important;
+    }
+
+    &::after {
+      content: '\f107';
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 12px;
+      color: currentColor;
+      background: none;
+      border: 0;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+  }
+
+  /* =========================================
+     FIRST LEVEL DROPDOWN
+  ========================================= */
+
+  li > ul {
+    display: block;
+    position: absolute;
+    top: calc(100% - 1px);
+    left: -17px;
+    z-index: 1000;
+    min-width: 250px;
+    max-width: 360px;
+    padding: 8px 0;
+    margin: 0;
+    background: #fff;
+    border-top: 3px solid $blue;
+    box-shadow: 0 5px 18px rgba(16, 39, 77, 0.13);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition:
+      opacity 0.18s ease,
+      visibility 0.18s ease,
+      transform 0.18s ease;
+
+    li {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 42px;
+      padding: 10px 18px;
+      color: $navy;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      white-space: normal;
+
+      &:hover,
+      &:focus-visible {
+        color: $blue;
+        background: #f4f8fc;
+      }
+    }
+  }
+
+  li:hover > ul,
+  li:focus-within > ul {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* =========================================
+     SECOND LEVEL DROPDOWN
+  ========================================= */
+
+  li > ul li:has(> ul) > a {
+    padding-right: 30px;
+
+    &::after {
+      content: '\f105';
+      right: 14px;
+    }
+  }
+
+  li > ul li > ul {
+    top: 0;
+    left: 100%;
+    margin: 0;
+    min-width: 280px;
+    border-top: 0;
+    border-left: 3px solid $blue;
+  }
+
+  /* =========================================
+     HOME ICON
+  ========================================= */
+
+  .home-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    min-width: 42px;
+    padding: 0;
+
+    i {
+      font-size: 17px;
+    }
+
+    &:hover {
+      color: #125b94;
+    }
+  }
+}
+
+/* =========================================
+   SEARCH BUTTON
+========================================= */
+
+.header-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  margin-left: 8px;
+  color: $navy;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  i {
+    font-size: 17px;
+  }
+
+  &:hover {
+    color: $blue;
+  }
+}
+
+/* =========================================
+   MOBILE MENU TOGGLE
+========================================= */
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $navy;
+    transition: transform 0.2s ease;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@include tablet {
+  .main-nav {
+    a {
+      padding: 0 8px;
+      font-size: 13px;
+    }
+
+    li:has(> ul) > a {
+      padding-right: 21px;
+
+      &::after {
+        right: 6px;
+      }
+    }
+
+    li > ul {
+      min-width: 230px;
+
+      a {
+        font-size: 13px;
+      }
+    }
+
+    li > ul li > ul {
+      left: 100%;
+    }
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@include mobile {
+  .menu-toggle {
+    display: flex;
+    position: relative;
+    z-index: 1002;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    width: 100%;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    padding: 10px 18px 20px;
+    background: #fff;
+    border-top: 1px solid #e5eaf0;
+    box-shadow: 0 8px 18px rgba(16, 39, 77, 0.1);
+
+    &.open {
+      display: block;
+    }
+
+    > div,
+    nav {
+      width: 100%;
+    }
+
+    ul {
+      display: block;
+      width: 100%;
+    }
+
+    li {
+      display: block;
+      width: 100%;
+      border-bottom: 1px solid #edf0f4;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 10px 4px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      white-space: normal;
+    }
+
+    li:has(> ul) > a {
+      padding-right: 30px;
+
+      &::after {
+        right: 8px;
+      }
+    }
+
+    /* MOBILE DROPDOWNS */
+
+    li > ul {
+      display: none;
+      position: static;
+      min-width: 0;
+      max-width: none;
+      padding: 0 0 8px 14px;
+      margin: 0;
+      background: #f8fafc;
+      border: 0;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition: none;
+
+      a {
+        min-height: 42px;
+        padding: 8px 10px;
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: 0.2px;
+        text-transform: uppercase;
+      }
+    }
+
+    li.submenu-open > ul {
+      display: block;
+    }
+
+    li > ul li {
+      border-bottom: 0;
+    }
+
+    li > ul li:has(> ul) > a::after {
+      content: '\f107';
+    }
+
+    li > ul li > ul {
+      display: none;
+      position: static;
+      min-width: 0;
+      padding-left: 14px;
+      border: 0;
+      background: #f1f5f9;
+    }
+
+    li > ul li.submenu-open > ul {
+      display: block;
+    }
+
+    .home-icon {
+      justify-content: flex-start;
+      width: 100%;
+      padding: 10px 4px;
+
+      i {
+        font-size: 17px;
+      }
+    }
+  }
+
+  .header-search {
+    margin-left: auto;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav *,
+  .menu-toggle span {
+    transition: none !important;
+  }
+}

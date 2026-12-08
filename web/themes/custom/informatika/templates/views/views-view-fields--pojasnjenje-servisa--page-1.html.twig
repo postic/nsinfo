@@ -1,0 +1,70 @@
+
+{#
+/**
+ * @file
+ * Service explanation accordion item.
+ */
+#}
+
+<article class="service-explanations__item">
+
+  {# ACCORDION HEADER #}
+  <button
+    class="service-explanations__trigger"
+    type="button"
+    aria-expanded="false"
+  >
+
+    <span class="service-explanations__heading">
+
+      {% if fields.field_pojasnjenje_servisa_oznaka.content %}
+        <span class="service-explanations__code">
+          {{ fields.field_pojasnjenje_servisa_oznaka.content }}
+        </span>
+      {% endif %}
+
+      <span class="service-explanations__title">
+        {{ fields.field_pojasnjenje_servisa_naziv.content }}
+      </span>
+
+    </span>
+
+    <span class="service-explanations__icon" aria-hidden="true"></span>
+
+  </button>
+
+
+  {# ACCORDION CONTENT #}
+  <div class="service-explanations__content" hidden>
+
+    {% if fields.field_pojasnjenje_servisa_opis.content %}
+      <div class="service-explanations__section">
+        <h3>Опис и начин обрачуна</h3>
+        <div class="service-explanations__text">
+          {{ fields.field_pojasnjenje_servisa_opis.content }}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if fields.field_pojasnjenje_servisa_korisn.content %}
+      <div class="service-explanations__section">
+        <h3>Корисник уплате</h3>
+        <div class="service-explanations__text">
+          {{ fields.field_pojasnjenje_servisa_korisn.content }}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if fields.field_pojasnjenje_servisa_cena.content %}
+      <div class="service-explanations__section">
+        <h3>Цена</h3>
+        <div class="service-explanations__text">
+          {{ fields.field_pojasnjenje_servisa_cena.content }}
+        </div>
+      </div>
+    {% endif %}
+
+</div>
+
+
+</article>

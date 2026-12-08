@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Hooks for the Informatika Document Formatter module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function informatika_document_formatter_theme($existing, $type, $theme, $path) {
+  return [
+    'informatika_document_item' => [
+      'variables' => [
+        'filename' => NULL,
+        'url' => NULL,
+        'icon' => 'file-lines',
+        'format' => NULL,
+        'size' => NULL,
+        'show_size' => TRUE,
+        'show_format' => TRUE,
+      ],
+    ],
+  ];
+}

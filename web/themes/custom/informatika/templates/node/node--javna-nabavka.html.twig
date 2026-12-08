@@ -1,0 +1,95 @@
+
+{#
+/**
+ * @file
+ * Template for a single public procurement.
+ */
+#}
+
+{# Render fields once to avoid rendering the same element twice. #}
+
+{% set category %}
+  {{ content.field_javna_nabavka_kategorija }}
+{% endset %}
+
+{% set deadline %}
+  {{ content.field_javna_nabavka_rok }}
+{% endset %}
+
+{% set documents %}
+  {{ content.field_javna_nabavka_fajl }}
+{% endset %}
+
+{% set share %}
+  {{ content.addtoany }}
+{% endset %}
+
+<article{{ attributes.addClass('single-javna-nabavka') }}>
+
+  {# HEADER #}
+  <header class="single-javna-nabavka__header page-title-wrapper">
+
+    {# CATEGORY #}
+    {#
+    {% if category|striptags|trim %}
+      <div class="single-javna-nabavka__category">
+        {{ category }}
+      </div>
+    {% endif %}
+    #}
+
+    {# TITLE #}
+    <h1 class="page-title">
+      {{ label }}
+    </h1>
+
+    {# DEADLINE #}
+    {% if deadline|striptags|trim %}
+      <div class="single-javna-nabavka__deadline">
+        <span class="single-javna-nabavka__deadline-label">
+          Рок за достављање понуда:
+        </span>
+        <span class="single-javna-nabavka__deadline-value">
+          {{ deadline }}
+        </span>
+      </div>
+    {% endif %}
+
+  </header>
+
+  {# DOCUMENTS #}
+  {% if documents|striptags|trim %}
+    <section class="single-javna-nabavka__documents">
+
+      {{ documents }}
+
+    </section>
+  {% endif %}
+
+  {# FOOTER #}
+  <footer class="single-javna-nabavka__footer">
+
+    {# SHARE - ADDTOANY #}
+    {% if content.addtoany %}
+      <div class="content-share">
+        {{ content.addtoany }}
+      </div>
+    {% endif %}
+
+    {# BACK LINK #}
+    <a href="/javne-nabavke" class="single-javna-nabavka__back">
+      Назад на јавне набавке
+    </a>
+
+  </footer>
+
+  {# OTHER FIELDS #}
+  {{ content|without(
+    'field_javna_nabavka_kategorija',
+    'field_javna_nabavka_rok',
+    'field_javna_nabavka_fajl',
+    'links',
+    'addtoany'
+  ) }}
+
+</article>

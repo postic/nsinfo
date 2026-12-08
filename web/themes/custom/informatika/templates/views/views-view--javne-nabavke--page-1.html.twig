@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Prikaz javnih nabavki.
+ */
+#}
+
+<div{{ attributes.addClass('javne-nabavke') }}>
+
+  <header class="page-title-wrapper">
+    <h1 class="page-title">
+      {{ view.getTitle() }}
+    </h1>
+  </header>
+
+  {% if rows %}
+    <div class="javne-nabavke__table-wrapper">
+      {{ rows }}
+    </div>
+  {% elseif empty %}
+    <div class="javne-nabavke__empty">
+      {{ empty }}
+    </div>
+  {% endif %}
+
+  {% if pager %}
+    <div class="javne-nabavke__pager">
+      {{ pager }}
+    </div>
+  {% endif %}
+
+</div>

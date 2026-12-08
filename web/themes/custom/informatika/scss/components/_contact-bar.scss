@@ -1,0 +1,202 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.contact-strip {
+  margin: 25px auto 28px;
+  width: calc(100% - 2 * max(4.8%, (100% - 1440px) / 2));
+  max-width: none;
+  min-height: 102px;
+
+  border-radius: 12px;
+  background: #e2f0ff;
+
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+
+  color: $navy;
+  gap: 24px;
+
+  // Ikona slušalica
+  .headset-icon {
+    font-size: 46px;
+    line-height: 1;
+    color: #075eb4;
+    text-align: center;
+
+    svg {
+      width: 46px;
+      height: 46px;
+      display: block;
+    }
+  }
+
+  // Naslov i opis
+  .contact-intro {
+    border-left: 1px solid #6aa3df;
+    padding-left: 24px;
+    min-width: 205px;
+
+    strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    span {
+      font-size: 14px;
+    }
+  }
+
+  // Telefonski broj
+  .phone-number {
+    border-left: 1px solid #6aa3df;
+    padding-left: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    flex: 1;
+
+    strong {
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: 0.5px;
+    }
+
+    .phone-icon {
+      font-size: 30px;
+    }
+  }
+
+  // Radno vreme
+  .working-hours {
+    border-left: 1px solid #6aa3df;
+    padding-left: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-size: 15px;
+    line-height: 1.35;
+    min-width: 185px;
+
+    .clock-icon {
+      font-size: 32px;
+    }
+  }
+
+  // Kontakt dugme
+  .contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    background: $blue;
+    color: $white;
+
+    border: 0;
+    border-radius: 16px;
+    padding: 13px 20px;
+
+    font-size: 14px;
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition: none;
+    transform: none;
+
+    span {
+      font-size: 22px;
+      line-height: 15px;
+    }
+
+    &:hover {
+      background-color: $navy;
+      color: $white;
+      transform: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #f5b400;
+      outline-offset: 3px;
+    }
+  }
+}
+
+// Tablet
+@include tablet {
+  .contact-strip {
+    gap: 13px;
+    padding: 14px;
+
+    .contact-intro {
+      min-width: 170px;
+      padding-left: 15px;
+    }
+
+    .phone-number {
+      padding-left: 15px;
+    }
+
+    .working-hours {
+      min-width: 140px;
+      padding-left: 15px;
+    }
+
+    .phone-number strong {
+      font-size: 24px;
+    }
+  }
+}
+
+// Mobilni uređaji
+@include mobile {
+  .contact-strip {
+    width: calc(100% - 32px);
+    margin: 16px auto 22px;
+
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 12px;
+
+    padding: 17px;
+
+    .headset-icon {
+      grid-row: span 2;
+      width: auto;
+    }
+
+    .contact-intro {
+      border: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .phone-number {
+      grid-column: 1 / -1;
+      border: 0;
+      border-top: 1px solid #9bc5ed;
+      padding: 12px 0 0;
+      justify-content: center;
+
+      strong {
+        font-size: 27px;
+      }
+    }
+
+    .working-hours {
+      grid-column: 1 / -1;
+      border: 0;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .contact-button {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+  }
+}

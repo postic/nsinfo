@@ -1,0 +1,426 @@
+
+/* =========================================
+   FAQ PAGE
+========================================= */
+
+.faq-page {
+  width: 100%;
+  min-width: 0;
+  color: #10274d;
+
+  // =========================================
+  // CATEGORY FILTERS
+  // =========================================
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  &__filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    padding: 8px 17px;
+
+    border: 1px solid #d5e0ed;
+    border-radius: 22px;
+
+    background: #fff;
+    color: #17345f;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      border-color: #1555a5;
+      color: #1555a5;
+      background: #f5f8fc;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1555a5;
+      outline-offset: 3px;
+    }
+
+    // ACTIVE CATEGORY
+    &.is-active {
+      background: #1555a5;
+      border-color: #1555a5;
+      color: #fff;
+
+      &:hover {
+        background: #123f7e;
+        border-color: #123f7e;
+      }
+    }
+  }
+
+  // =========================================
+  // FAQ CONTENT
+  // =========================================
+
+  &__content {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .view-content {
+    width: 100%;
+  }
+
+  .views-row {
+    margin: 0;
+    padding: 0;
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  // =========================================
+  // FAQ ITEM
+  // =========================================
+
+  .faq-item {
+    width: 100%;
+    margin-bottom: 12px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+
+    &__details {
+      width: 100%;
+    }
+
+    // QUESTION
+    &__question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 19px 22px;
+      cursor: pointer;
+      list-style: none;
+
+      color: #17345f;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+
+      transition: background 0.2s ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::marker {
+        content: "";
+      }
+
+      &:hover {
+        background: #f5f8fc;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #1555a5;
+        outline-offset: -3px;
+      }
+    }
+
+    // QUESTION TITLE
+    &__title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    // PLUS / MINUS ICON
+    &__icon {
+      position: relative;
+      display: flex;
+      flex: 0 0 30px;
+      align-items: center;
+      justify-content: center;
+
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #edf3fa;
+
+      transition: background 0.2s ease;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 2px;
+        border-radius: 2px;
+        background: #1555a5;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      &::after {
+        transform: rotate(90deg);
+      }
+    }
+
+    // =========================================
+    // ANSWER
+    // =========================================
+
+    &__answer {
+      padding: 0 22px 22px;
+      color: #52647c;
+      font-size: 15px;
+      line-height: 1.75;
+
+      p {
+        margin: 0 0 12px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      a {
+        color: #1555a5;
+        //text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover {
+          color: #0d3975;
+        }
+      }
+
+      ul,
+      ol {
+        margin: 12px 0;
+        padding-left: 22px;
+      }
+
+      li {
+        margin-bottom: 6px;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      table {
+        width: 100%;
+        margin: 15px 0;
+        border-collapse: collapse;
+
+        th,
+        td {
+          padding: 10px;
+          border: 1px solid #dce4ed;
+          text-align: left;
+        }
+
+        th {
+          background: #f5f8fc;
+          color: #17345f;
+        }
+      }
+    }
+
+    // =========================================
+    // ATTACHED FILES
+    // =========================================
+
+    &__files {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+
+      width: 100%;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #e3eaf2;
+
+      .file {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+
+        a {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+
+          color: #17345f;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 1.5;
+          text-decoration: none;
+
+          &::before {
+            content: "\f15b";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 20px;
+            color: #64748b;
+          }
+
+          &:hover {
+            color: #1555a5;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+          }
+        }
+
+        // PDF
+        &.file--mime-application-pdf a::before {
+          content: "\f1c1";
+          color: #d74738;
+        }
+
+        // WORD
+        &.file--mime-application-msword a::before,
+        &.file--mime-application-vnd-openxmlformats-officedocument-wordprocessingml-document a::before {
+          content: "\f1c2";
+          color: #2874b9;
+        }
+
+        // EXCEL
+        &.file--mime-application-vnd-ms-excel a::before,
+        &.file--mime-application-vnd-openxmlformats-officedocument-spreadsheetml-sheet a::before {
+          content: "\f1c3";
+          color: #218653;
+        }
+
+        // ZIP
+        &.file--mime-application-zip a::before,
+        &.file--mime-application-x-zip-compressed a::before {
+          content: "\f1c6";
+          color: #64748b;
+        }
+      }
+
+      > span:not(.file) {
+        display: none !important;
+      }
+    }
+
+    // =========================================
+    // OPEN STATE
+    // =========================================
+
+    &__details[open] {
+      .faq-item__question {
+        background: #f5f8fc;
+      }
+
+      .faq-item__icon {
+        background: #1555a5;
+
+        &::before,
+        &::after {
+          background: #fff;
+        }
+
+        &::after {
+          transform: rotate(0);
+        }
+      }
+
+      .faq-item__answer {
+        border-top: 1px solid #edf0f4;
+        padding-top: 17px;
+      }
+    }
+
+    &:hover {
+      border-color: #c4d4e7;
+    }
+  }
+}
+
+// =========================================
+// RESPONSIVE
+// =========================================
+
+@media (max-width: 768px) {
+  .faq-page {
+
+    // CATEGORY FILTERS
+    &__filters {
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    &__filter {
+      min-height: 37px;
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    // FAQ CONTENT
+    &__content {
+      margin-top: 22px;
+    }
+
+    .faq-item {
+      margin-bottom: 10px;
+
+      &__question {
+        padding: 16px;
+        gap: 12px;
+        font-size: 15px;
+      }
+
+      &__answer {
+        padding: 0 16px 18px;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      &__files {
+        margin-top: 16px;
+        padding-top: 13px;
+        gap: 5px;
+
+        .file a {
+          font-size: 13px;
+
+          &::before {
+            font-size: 19px;
+          }
+        }
+      }
+
+      &__details[open] {
+        .faq-item__answer {
+          padding-top: 14px;
+        }
+      }
+
+      &__icon {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+}

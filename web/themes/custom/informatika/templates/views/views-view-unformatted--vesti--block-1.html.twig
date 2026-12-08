@@ -1,0 +1,37 @@
+
+{#
+/**
+ * @file
+ * Theme override for the Vesti View block.
+ */
+#}
+
+<section class="news-section">
+
+  {% if title %}
+    <h2 class="news-section__title">{{ title }}</h2>
+  {% endif %}
+
+  <div{{ attributes.addClass('news-layout') }}>
+
+    {% for row in rows %}
+      {% if loop.first %}
+        <article class="news-main">
+          {{ row.content }}
+        </article>
+      {% endif %}
+    {% endfor %}
+
+    <div class="news-list">
+      {% for row in rows %}
+        {% if not loop.first %}
+          <article class="news-list__item">
+            {{ row.content }}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>

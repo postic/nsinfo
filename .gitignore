@@ -1,0 +1,40 @@
+
+# Dependencies
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+
+# DDEV
+/.ddev/.dbimageBuild
+/.ddev/.webimageBuild
+
+# Drupal files
+/web/sites/default/files/
+/web/sites/default/private/
+
+# Local settings
+/web/sites/default/settings.local.php
+/web/sites/default/settings.ddev.php
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Cache and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+/.vscode/
+
+# Backup files
+*.bak
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz

@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Custom login page for Informatika.
+ */
+#}
+
+{{ page_top }}
+
+{# Status messages na vrhu stranice #}
+<div class="login-page__messages">
+  {{ page.highlighted }}
+</div>
+
+<main class="login-page">
+
+  <div class="login-card">
+
+    <div class="login-card__logo">
+      <a href="{{ base_path }}" aria-label="Početna stranica">
+        <img
+          src="{{ base_path ~ directory }}/images/logo-informatika.png"
+          alt="JKP Informatika Novi Sad"
+        >
+      </a>
+    </div>
+
+    {{ page.content }}
+
+    <div class="login-card__forgot-password">
+      <a href="{{ base_path }}user/password">
+        Zaboravili ste lozinku?
+      </a>
+    </div>
+
+  </div>
+
+</main>
+
+{{ page_bottom }}

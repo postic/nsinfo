@@ -1,0 +1,905 @@
+
+/* =========================================
+   CONTENT ELEMENTS
+   Zajednički stilovi sadržajnih elemenata
+========================================= */
+
+
+/* =========================================
+   GLOBAL PAGE TITLE
+========================================= */
+
+.page-title-wrapper {
+  width: 100%;
+  margin: 0 0 28px;
+}
+
+.page-title {
+  position: relative;
+  margin: 0;
+  padding: 0 0 14px;
+
+  color: #10274d;
+  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 64px;
+    height: 4px;
+
+    background: #1685d1;
+    border-radius: 2px;
+  }
+}
+
+
+/* =========================================
+   1. DATUMI
+========================================= */
+
+.news-main .views-field-created,
+.news-list__item .views-field-created,
+#block-informatika-views-block-vesti-block-2 .views-field-created,
+.single-news__date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #999999;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+
+  &::before {
+    content: "\f073";
+    display: inline-block;
+    flex-shrink: 0;
+
+    color: #999999;
+    font-family: "Font Awesome 6 Free";
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+  }
+}
+
+.news-main .views-field-created,
+.news-list__item .views-field-created {
+  margin: 0 0 8px;
+}
+
+.single-news__date {
+  margin-top: 17px;
+}
+
+/* Datum u bočnoj listi vesti */
+#block-informatika-views-block-vesti-block-2 .views-field-created {
+  grid-column: 2;
+  grid-row: 2;
+
+  color: #8995a6;
+  font-size: 12px;
+
+  time {
+    color: inherit;
+    font-size: inherit;
+    line-height: 1.2;
+  }
+
+  &::before {
+    color: #8995a6;
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================
+   2. GLOBALNI WRAPPERI
+========================================= */
+
+.content-share,
+.documents-section {
+  width: 100%;
+  margin-top: 30px;
+  padding-top: 24px;
+
+  border-top: 1px solid #e3e9f0;
+}
+
+.documents-list-wrapper {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+
+/* =========================================
+   3. DOKUMENTI - NOVI FORMATTER
+========================================= */
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+}
+
+/* Drupal wrapperi oko pojedinačnih dokumenata */
+.document-list > div {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Razmak između dokumenata */
+.document-list .document-list__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 14px !important;
+  padding: 0;
+
+  border: 0;
+  color: #10274d;
+  background: transparent;
+}
+
+/* Poslednji dokument bez donje margine */
+.document-list > div:last-child > div:last-child .document-list__item {
+  margin-bottom: 0 !important;
+}
+
+.document-list__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+
+  border-radius: 7px;
+  font-size: 21px;
+
+  &--file-pdf {
+    color: #c62828;
+    background: #fce9e9;
+  }
+
+  &--file-word {
+    color: #176eb0;
+    background: #e8f0fa;
+  }
+
+  &--file-excel {
+    color: #38834b;
+    background: #e8f3ea;
+  }
+
+  &--file-lines {
+    color: #60758b;
+    background: #edf1f5;
+  }
+}
+
+.document-list__content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.document-list__title {
+  display: inline-block;
+  max-width: 100%;
+
+  color: #176eb0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: #0b4f85;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #176eb0;
+    outline-offset: 3px;
+  }
+}
+
+.document-list__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 3px;
+
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.document-list__separator {
+  color: #aab5c2;
+}
+
+.document-list__download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+
+  border-radius: 6px;
+  color: #176eb0;
+  background: #edf5fb;
+
+  font-size: 15px;
+  text-decoration: none;
+
+  &:hover {
+    color: #ffffff;
+    background: #176eb0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #176eb0;
+    outline-offset: 3px;
+  }
+}
+
+
+/* =========================================
+   4. DOKUMENTI - STARI FORMATTER
+========================================= */
+
+.documents-column {
+  min-width: 0;
+}
+
+.documents-column .views-row {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.documents-column .views-row:last-child {
+  border-bottom: none;
+}
+
+.documents-column .document-item {
+  display: grid;
+  grid-template-columns: 30px 65px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 0;
+  border: none;
+}
+
+/* Prvi i poslednji dokument */
+.documents-column .views-row:first-child .document-item {
+  padding-top: 0;
+}
+
+.documents-column .views-row:last-child .document-item {
+  padding-bottom: 0;
+}
+
+
+/* =========================================
+   IKONICE TIPOVA DOKUMENATA
+========================================= */
+
+.document-item-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  font-size: 24px;
+  line-height: 1;
+}
+
+.document-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Font Awesome 6 Free";
+  font-size: 38px;
+  font-weight: 900;
+  font-style: normal;
+
+  &--pdf {
+    color: #dc3545;
+
+    &::before {
+      content: "\f1c1";
+    }
+  }
+
+  &--word {
+    color: #2875bd;
+
+    &::before {
+      content: "\f1c2";
+    }
+  }
+
+  &--excel {
+    color: #198754;
+
+    &::before {
+      content: "\f1c3";
+    }
+  }
+
+  &--generic {
+    color: #64748b;
+
+    &::before {
+      content: "\f15c";
+    }
+  }
+}
+
+
+/* =========================================
+   VELIČINA FAJLA
+========================================= */
+
+.document-item-size {
+  color: #999999;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   NASLOV DOKUMENTA
+========================================= */
+
+.documents-column .document-item-title {
+  min-width: 0;
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.documents-column .document-item-title a {
+  color: #10365f;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #0066cc;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #176eb0;
+    outline-offset: 3px;
+  }
+}
+
+
+/* =========================================
+   PREUZIMANJE DOKUMENTA
+========================================= */
+
+.documents-column .document-item-download {
+  flex-shrink: 0;
+}
+
+.documents-column .document-item-download a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #0066cc;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #10365f;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #176eb0;
+    outline-offset: 3px;
+  }
+}
+
+
+/* =========================================
+   5. GLOBAL SHARE - ADDTOANY
+========================================= */
+
+.content-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  > span {
+    margin-right: 5px;
+    color: #10284d;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.share-buttons,
+.addtoany_list {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.addtoany_list {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+
+    border-radius: 50%;
+    background: #2866b4;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: #123d79;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #2866b4;
+      outline-offset: 3px;
+    }
+
+    .a2a_svg {
+      width: 18px;
+      height: 18px;
+      background: transparent !important;
+    }
+  }
+}
+
+
+/* =========================================
+   DRUPAL STATUS MESSAGES
+========================================= */
+
+/* Glavni kontejner */
+[data-drupal-messages] {
+  width: 90%;
+  max-width: 1440px;
+  margin: 24px auto;
+  box-sizing: border-box;
+}
+
+/* Zajednički izgled poruke */
+[data-drupal-messages] > [role="contentinfo"] {
+  margin: 0;
+  padding: 16px 20px;
+
+  border: 0;
+  border-left: 4px solid #2e8b57;
+  border-radius: 4px;
+
+  color: #245b3b;
+  background: #eef8f1;
+
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* Uspešna poruka */
+[data-drupal-messages] > [aria-label="Status message"] {
+  color: #245b3b;
+  background: #eef8f1;
+  border-left-color: #2e8b57;
+}
+
+/* Poruka o grešci */
+[data-drupal-messages] > [aria-label="Error message"] {
+  color: #842029;
+  background: #fcebec;
+  border-left-color: #c62828;
+}
+
+/* Upozorenje */
+[data-drupal-messages] > [aria-label="Warning message"] {
+  color: #765515;
+  background: #fff8e6;
+  border-left-color: #d99a18;
+}
+
+/* Unutrašnji sadržaj poruke */
+[data-drupal-messages] [role="alert"] {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+/* Naslov poruke */
+[data-drupal-messages] h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Lista grešaka */
+[data-drupal-messages] ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* Pojedinačne greške */
+[data-drupal-messages] li {
+  margin: 3px 0;
+  padding: 0;
+  color: inherit;
+}
+
+/* Linkovi u porukama */
+[data-drupal-messages] a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   LOGIN PAGE - STATUS MESSAGES
+========================================= */
+
+.login-page__messages {
+  width: 100%;
+  margin: 0;
+  padding: 20px 4.8%;
+
+  background: #f1f5f9;
+  box-sizing: border-box;
+
+  [data-drupal-messages] {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  /* Message box */
+  [aria-label="Error message"] {
+    padding: 14px 18px;
+
+    color: #842029;
+    background: #fff0f0;
+
+    border: 1px solid #f3d2d4;
+    border-left: 4px solid #c62828;
+    border-radius: 6px;
+
+    box-sizing: border-box;
+  }
+
+  /* Unutrašnji sadržaj */
+  [role="alert"] {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Lista grešaka */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 24px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+
+    margin: 0;
+    padding: 0;
+
+    color: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    list-style: none;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .login-page__messages {
+    padding: 14px 5%;
+
+    [aria-label="Error message"] {
+      padding: 12px 14px;
+    }
+
+    ul {
+      gap: 5px 16px;
+    }
+
+    li {
+      font-size: 13px;
+    }
+  }
+}
+
+
+/* =========================================
+   LOGIN CARD - PASSWORD RESET
+========================================= */
+
+.login-card--password {
+
+  .user-pass {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Input wrapper */
+  .form-item-name {
+    margin: 0;
+  }
+
+  /* Input */
+  .form-item-name input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+
+    color: #10274d;
+    background: #fff;
+
+    border: 1px solid #d5deea;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: #8995a6;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #1685d1;
+      box-shadow: 0 0 0 3px rgba(22, 133, 209, 0.12);
+    }
+  }
+
+  /* Objašnjenje ispod input polja */
+  .user-pass > p {
+    margin: 10px 0 0;
+
+    color: #718096;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Dugme */
+  .form-actions {
+    margin-top: 22px;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+
+  .login-card--password {
+
+    .form-item-name input {
+      height: 46px;
+      font-size: 14px;
+    }
+
+    .user-pass > p {
+      font-size: 12px;
+    }
+  }
+}
+
+/* =========================================
+   LOGIN CARD - LOGO
+========================================= */
+
+.login-card__logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  margin: -15px 0 30px;
+
+  a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 112px;
+    height: 112px;
+    padding: 12px;
+
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 50%;
+
+    box-sizing: border-box;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 576px) {
+  .login-card__logo {
+    margin: -8px 0 24px;
+
+    a {
+      width: 96px;
+      height: 96px;
+    }
+  }
+}
+
+
+/* =========================================
+   7. RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .documents-column .document-item {
+    grid-template-columns: 26px 55px minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .document-item-type {
+    font-size: 21px;
+  }
+
+  .document-icon {
+    font-size: 32px;
+  }
+
+  .documents-column .document-item-title {
+    font-size: 14px;
+  }
+
+  .documents-column .document-item-download {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 576px) {
+  .document-list__item {
+    gap: 10px;
+  }
+
+  .document-list__icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .document-list__title {
+    font-size: 14px;
+  }
+
+  .document-list__download {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-share {
+    gap: 9px;
+
+    > span {
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+
+  .addtoany_list {
+    gap: 8px;
+
+    a {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  .status-messages-container {
+    width: 90%;
+    margin-top: 18px;
+    margin-bottom: 18px;
+
+    [role="contentinfo"] {
+      padding: 13px 15px;
+    }
+  }
+}
+
+
+/* =========================================
+   8. PRISTUPAČNOST - SMANJENO KRETANJE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .document-list__title,
+  .documents-column .document-item-title a,
+  .documents-column .document-item-download a,
+  .addtoany_list a {
+    transition: none;
+  }
+}
+

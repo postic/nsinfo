@@ -1,0 +1,88 @@
+
+{#
+/**
+ * @file
+ * Template for a single news article.
+ */
+#}
+
+<article{{ attributes.addClass('single-news') }}>
+
+  {# HEADER #}
+  <header class="single-news__header page-title-wrapper">
+
+    {# CATEGORY #}
+    {% if content.field_kategorija is defined and content.field_kategorija|render|trim %}
+      <div class="single-news__category">
+        {{ content.field_kategorija }}
+      </div>
+    {% endif %}
+
+    {# TITLE #}
+    <h1 class="page-title">
+      {{ label }}
+    </h1>
+
+    {# DATE #}
+    <div class="single-news__date">
+      {{ date }}
+    </div>
+
+  </header>
+
+  <div class="single-news__divider"></div>
+
+  {# MAIN CONTENT #}
+  <div class="single-news__content">
+
+    {# IMAGE #}
+    {% if content.field_vest_slika %}
+      <div class="single-news__image">
+        {{ content.field_vest_slika }}
+      </div>
+    {% endif %}
+
+    {# TEXT #}
+    <div class="single-news__text">
+      {% if content.field_vest_tekst %}
+        {{ content.field_vest_tekst }}
+      {% elseif content.body %}
+        {{ content.body }}
+      {% endif %}
+    </div>
+
+  </div>
+
+  {# FOOTER #}
+  <footer class="single-news__footer">
+
+    {# SHARE - ADDTOANY #}
+    {% if content.addtoany %}
+      <div class="content-share">
+        {{ content.addtoany }}
+      </div>
+    {% endif %}
+
+    {# BACK LINK #}
+    <a href="/vesti" class="single-news__back">
+      Назад на све вести
+    </a>
+
+  </footer>
+
+  {# OTHER FIELDS #}
+  {{ content|without(
+    'field_kategorija',
+    'field_vest_slika',
+    'field_vest_tekst',
+    'body',
+    'links',
+    'addtoany'
+  ) }}
+
+  {# RELATED NEWS #}
+  <section class="related-news">
+    {{ drupal_block('views_block:vesti-block_3') }}
+  </section>
+
+</article>

@@ -1,0 +1,32 @@
+
+<article class="branch-card">
+
+  <div class="branch-card__image">
+    {{ fields.field_poslovnica_slika.content }}
+  </div>
+
+  <div class="branch-card__content">
+
+    <div class="branch-card__info">
+
+      {# ADDRESS #}
+      <div class="branch-card__item">
+        <span class="branch-card__icon branch-card__icon--address" aria-hidden="true"></span>
+        <span>{{ fields.field_poslovnica_adresa.content }}</span>
+      </div>
+
+      {# PHONE #}
+      <div class="branch-card__item">
+        <span class="branch-card__icon branch-card__icon--phone" aria-hidden="true"></span>
+        <span>{{ fields.field_poslovnica_telefon.content }}</span>
+      </div>
+
+    </div>
+
+    <div class="branch-card__link">
+      {{ fields.view_node.content }}
+    </div>
+
+  </div>
+
+</article>

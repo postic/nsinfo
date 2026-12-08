@@ -1,0 +1,26 @@
+
+/* =========================================
+   GLOBAL PAGE TITLE
+========================================= */
+
+.page-title-wrapper {
+  width: 100%;
+}
+
+.page-title {
+  margin: 0;
+  color: #10284d;
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-top: 14px;
+    background: #1685d1;
+    border-radius: 3px;
+  }
+}

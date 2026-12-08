@@ -1,0 +1,42 @@
+
+{#
+/**
+ * @file
+ * FAQ View fields template.
+ */
+#}
+
+{{ attach_library('informatika/faq') }}
+
+<article class="faq-item">
+
+  <details class="faq-item__details">
+
+    <summary class="faq-item__question">
+      <span class="faq-item__title">
+        {{ fields.title.content }}
+      </span>
+
+      <span class="faq-item__icon" aria-hidden="true"></span>
+    </summary>
+
+    <div class="faq-item__answer">
+
+      {{ fields.field_faq_odgovor.content }}
+
+      {# DOCUMENTS #}
+      {% if fields.field_faq_file.content|striptags|trim %}
+        <section class="documents-section">
+          <div class="documents-list-wrapper">
+            <div class="document-list">
+              {{ fields.field_faq_file.content }}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+    </div>
+
+  </details>
+
+</article>
