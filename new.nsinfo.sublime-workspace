@@ -355,6 +355,15 @@
 	},
 	"buffers":
 	[
+		{
+			"file": "web/sites/default/settings.php",
+			"settings":
+			{
+				"buffer_size": 36415,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		}
 	],
 	"build_system": "",
 	"build_system_choices":
@@ -406,12 +415,12 @@
 	[
 		"/var/www/new.nsinfo",
 		"/var/www/new.nsinfo/web",
-		"/var/www/new.nsinfo/web/themes",
-		"/var/www/new.nsinfo/web/themes/custom",
-		"/var/www/new.nsinfo/web/themes/custom/informatika"
+		"/var/www/new.nsinfo/web/sites",
+		"/var/www/new.nsinfo/web/sites/default"
 	],
 	"file_history":
 	[
+		"/var/www/new.nsinfo/web/sites/default/settings.ddev.php",
 		"/var/www/new.nsinfo/web/themes/custom/informatika/scss/main.scss",
 		"/var/www/new.nsinfo/web/themes/custom/informatika/informatika.info.yml",
 		"/var/www/new.nsinfo/web/themes/custom/informatika/templates/page/page--user--login.html.twig",
@@ -538,8 +547,7 @@
 		"/var/www/ai/web/modules/custom/ai_document/src/Service/TesseractService.php",
 		"/var/www/ai/.ddev/docker-compose.ollama.yaml",
 		"/var/www/ai/web/modules/custom/ai_document/src/Plugin/QueueWorker/DocumentQueueWorker.php",
-		"/var/www/ai/.ddev/config.yaml",
-		"/var/www/ai/web/modules/custom/ai_document/src/Form/DocumentUploadForm.php"
+		"/var/www/ai/.ddev/config.yaml"
 	],
 	"find":
 	{
@@ -680,8 +688,37 @@
 	"groups":
 	[
 		{
+			"selected": 0,
 			"sheets":
 			[
+				{
+					"buffer": 0,
+					"file": "web/sites/default/settings.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 36415,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1464,
+								1464
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 165.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				}
 			]
 		}
 	],

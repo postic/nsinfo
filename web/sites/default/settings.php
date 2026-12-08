@@ -1,5 +1,13 @@
 <?php
 
+/**
+ * Private file path:
+ *
+ * A local file system path where private files will be stored.
+ */
+$settings['file_private_path'] = '/var/www/html/private';
+
+
 // phpcs:ignoreFile
 
 // DDEV-created Drupal 11 settings.php from upstream default.settings.php
